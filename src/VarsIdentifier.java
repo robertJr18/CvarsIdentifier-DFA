@@ -16,7 +16,7 @@ public class VarsIdentifier {
             /*  ERROR  */ { Q_error , Q_error , Q_error}
     };
 
-    private int state = Q_ini;
+    private int estado = Q_ini;
 
     // Palabras reservadas básicas de C
     private static final Set<String> KEYWORDS = Set.of(
@@ -28,30 +28,25 @@ public class VarsIdentifier {
             "_Static_assert","_Thread_local"
     );
 
-    public void reset() { state = Q_ini; }
-
     /** Clasifica un carácter a la columna del alfabeto. */
-    private int symClass(char ch) {
+    private int ClasificaSimbolo(char ch) {
         if (Character.isLetter(ch) || ch == '_') return 0;
         if (Character.isDigit(ch)) return 1;
         return 2;
     }
-
-    /** Consume un carácter y avanza de estado. */
-    public void step(char ch) {
-        state = matriz[state][symClass(ch)];
-    }
-
+//    _temp
     /** Corre el AFD sobre una cadena. */
-    public boolean accepts(String s) {
-        reset();
+    public boolean aceptaCadena(String s) {
+        estado = Q_ini;
         if (s == null || s.isEmpty()) return false;
-        for (int i = 0; i < s.length(); i++) step(s.charAt(i));
-        return state == Q_valido;
+        for (int i = 0; i < s.length(); i++) {
+             estado = matriz[estado][ClasificaSimbolo(s.charAt(i))];
+        }
+        return estado == Q_valido;
     }
 
     /** Variable válida: identificador de C y NO keyword. */
-    public boolean isCVariable(String s) {
-        return accepts(s) && !KEYWORDS.contains(s);
+    public boolean EsVariableDeC(String s) {
+        return aceptaCadena(s) && !KEYWORDS.contains(s);
     }
 }

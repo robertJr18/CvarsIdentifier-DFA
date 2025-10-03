@@ -9,7 +9,7 @@ public class Main {
             System.out.print("> ");
             String s = sc.nextLine();
             if (s.isEmpty()) break;
-            System.out.println(dfa.isCVariable(s) ? "VALIDA" : "INVALIDA");
+            System.out.println(dfa.EsVariableDeC(s) ? "VALIDA" : "INVALIDA");
         }
         sc.close();
     }
