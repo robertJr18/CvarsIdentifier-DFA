@@ -1,7 +1,6 @@
 import java.util.Set;
 
 public class VarsIdentifier {
-
     // Estados
     private static final int Q_ini = 0;
     private static final int Q_valido = 1;
@@ -9,7 +8,6 @@ public class VarsIdentifier {
 
     //Matriz de transición
     //[estado][simbolo]
-
     private final int[][] matriz = {
             /* INICIAL */ { Q_valido, Q_error , Q_error},
             /* VALIDO  */ { Q_valido, Q_valido, Q_error},
@@ -34,13 +32,14 @@ public class VarsIdentifier {
         if (Character.isDigit(ch)) return 1;
         return 2;
     }
-//    _temp
+
     /** Corre el AFD sobre una cadena. */
     public boolean aceptaCadena(String s) {
         estado = Q_ini;
         if (s == null || s.isEmpty()) return false;
         for (int i = 0; i < s.length(); i++) {
              estado = matriz[estado][ClasificaSimbolo(s.charAt(i))];
+             if (estado == Q_error) return false;
         }
         return estado == Q_valido;
     }
